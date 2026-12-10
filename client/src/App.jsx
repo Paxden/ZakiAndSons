@@ -18,31 +18,15 @@ import { PageSkeleton } from './components/Skeleton.jsx';
 
 function Shell() {
   const { logout } = useAuth();
-  const [open, setOpen] = useState(false);
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="topbar" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
+      <header className="topbar">
         <div className="topbar-inner">
           <CompanySwitcher />
-          <button
-            type="button"
-            className="menu-btn"
-            aria-expanded={open}
-            aria-controls="main-nav"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <Icon name={open ? 'close' : 'menu'} size={24} />
-          </button>
-          <nav
-            id="main-nav"
-            className={`nav${open ? ' open' : ''}`}
-            aria-label="Main"
-            onClick={(e) => e.target.closest('a, button') && setOpen(false)}
-          >
+          <nav className="nav top-nav" aria-label="Main">
             <NavLink to="/documents" end>
               <Icon name="receipt" /> Documents
             </NavLink>
@@ -64,6 +48,25 @@ function Shell() {
         </Suspense>
         <PoweredBy className="page-powered" />
       </main>
+      {/* phones: the four main places stay one thumb-tap away */}
+      <nav className="bottom-nav" aria-label="Main">
+        <NavLink to="/documents" end>
+          <Icon name="receipt" size={22} />
+          <span>Documents</span>
+        </NavLink>
+        <NavLink to="/documents/new">
+          <Icon name="plus" size={22} />
+          <span>Create</span>
+        </NavLink>
+        <NavLink to="/settings">
+          <Icon name="settings" size={22} />
+          <span>Settings</span>
+        </NavLink>
+        <button type="button" onClick={logout}>
+          <Icon name="logout" size={22} />
+          <span>Sign out</span>
+        </button>
+      </nav>
     </>
   );
 }

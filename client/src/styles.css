@@ -1063,37 +1063,9 @@ input[aria-invalid='true'] {
     width: 34px;
     height: 34px;
   }
-  /* phones: the nav folds into a menu */
-  .menu-btn {
-    display: inline-grid;
-  }
-  .topbar-inner {
-    flex-wrap: wrap;
-  }
-  .topbar .nav:not(.nav-always) {
+  /* phones: the top nav moves to the bottom bar */
+  .topbar .top-nav {
     display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-bottom: 8px;
-  }
-  .topbar .nav.open {
-    display: flex;
-  }
-  .topbar .nav:not(.nav-always) a,
-  .topbar .nav:not(.nav-always) .link-btn {
-    padding: 14px 4px;
-    border-bottom: 0;
-    border-top: 1px solid rgba(240, 232, 216, 0.18);
-    min-height: 48px;
-    width: 100%;
-    text-align: left;
-  }
-  .topbar .nav:not(.nav-always) a.active {
-    color: var(--cream);
-    box-shadow: inset 3px 0 0 var(--red);
-    padding-left: 12px;
   }
   .grid {
     grid-template-columns: 1fr;
@@ -1759,4 +1731,56 @@ button.type-card {
 }
 button.type-card {
   width: 100%;
+}
+
+.bottom-nav {
+  display: none;
+}
+@media (max-width: 640px) {
+  .bottom-nav {
+    position: fixed;
+    z-index: 20;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--navy);
+    color: var(--cream);
+    border-top: 3px solid var(--red);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-nav a,
+  .bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 58px;
+    padding: 6px 2px;
+    background: transparent;
+    color: rgba(240, 232, 216, 0.75);
+    border: 0;
+    font: inherit;
+    font-size: 0.75rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .bottom-nav a.active {
+    color: var(--cream);
+    font-weight: 700;
+    box-shadow: inset 0 3px 0 var(--cream);
+  }
+  .bottom-nav :focus-visible {
+    outline: 3px solid var(--cream);
+    outline-offset: -3px;
+  }
+  /* keep content and toasts clear of the bar */
+  .container {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .toasts {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
 }
