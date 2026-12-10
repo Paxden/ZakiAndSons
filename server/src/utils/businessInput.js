@@ -28,7 +28,8 @@ export function pickProfileFields(body) {
     taxId: clean(body.taxId).slice(0, 60),
     footerNote: clean(body.footerNote).slice(0, 300),
     currency: CURRENCIES.includes(currency) ? currency : 'NGN',
-    numberPrefix: prefixOf(body.numberPrefix, 'DOC'),
+    receiptPrefix: prefixOf(body.receiptPrefix, 'RCT'),
+    invoicePrefix: prefixOf(body.invoicePrefix, 'INV'),
     theme: THEME_KEYS.includes(theme) ? theme : 'classic',
   };
 }
@@ -70,7 +71,8 @@ export function toPublicBusiness(b) {
     taxId: b.taxId,
     footerNote: b.footerNote,
     currency: b.currency,
-    numberPrefix: b.numberPrefix || 'DOC',
+    receiptPrefix: b.receiptPrefix || 'RCT',
+    invoicePrefix: b.invoicePrefix || 'INV',
     theme: THEME_KEYS.includes(b.theme) ? b.theme : 'classic',
     hasLogo: Boolean(b.logoType),
   };

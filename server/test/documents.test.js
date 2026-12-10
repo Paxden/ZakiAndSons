@@ -28,9 +28,12 @@ test('records without a docType are receipts', () => {
   assert.equal(docTypeOf({ docType: 'invoice' }), 'invoice');
 });
 
-test('numbers read PREFIX-YEAR-00001', () => {
-  assert.equal(prefixFor({ numberPrefix: 'ZSR' }), 'ZSR');
-  assert.equal(prefixFor({}), 'DOC');
+test('numbers read PREFIX-YEAR-00001, with a prefix per type', () => {
+  const co = { receiptPrefix: 'ZSR', invoicePrefix: 'ZSI' };
+  assert.equal(prefixFor(co, 'receipt'), 'ZSR');
+  assert.equal(prefixFor(co, 'invoice'), 'ZSI');
+  assert.equal(prefixFor({}, 'receipt'), 'RCT');
+  assert.equal(prefixFor({}, 'invoice'), 'INV');
   assert.equal(formatNumber('ZSR', 2026, 1), 'ZSR-2026-00001');
   assert.equal(formatNumber('ZSR', 2027, 123), 'ZSR-2027-00123');
   assert.equal(pdfFilename({ docType: 'invoice', receiptNumber: 'ZSR-2026-00002' }), 'Invoice-ZSR-2026-00002.pdf');
@@ -56,10 +59,10 @@ test('parseReceiptInput: docType and due date', () => {
 });
 
 test('profile fields: theme and prefixes are validated', () => {
-  const p = pickProfileFields({ theme: 'MODERN', numberPrefix: 'zsr-1!abcdefghij' });
+  const p = pickProfileFields({ theme: 'MODERN', receiptPrefix: 'zsr-1!abcdefghij', invoicePrefix: '' });
   assert.equal(p.theme, 'modern');
-  assert.equal(p.numberPrefix, 'ZSR1ABCDE'); // letters and digits only, at most 9
-  assert.equal(pickProfileFields({}).numberPrefix, 'DOC');
+  assert.equal(p.receiptPrefix, 'ZSR1ABCDE'); // letters and digits only, at most 9
+  assert.equal(p.invoicePrefix, 'INV');
   assert.equal(pickProfileFields({ theme: 'neon' }).theme, 'classic');
   assert.equal(toPublicBusiness({ _id: 1, businessName: 'x' }).theme, 'classic');
 });

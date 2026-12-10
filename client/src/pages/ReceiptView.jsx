@@ -219,9 +219,9 @@ export default function ReceiptView() {
         <section className="card share-card" aria-labelledby="convert-title">
           <h2 id="convert-title">Customer has paid?</h2>
           <p className="hint">Makes a receipt with the same customer, items and total. This invoice is kept and marked paid.</p>
-          <div className="actions">
+          <div className="convert-row">
             <label className="inline-field">
-              Paid by
+              <span>Paid by</span>
               <select value={method} onChange={(e) => setMethod(e.target.value)}>
                 {PAYMENT_METHODS.map((m) => (
                   <option key={m}>{m}</option>

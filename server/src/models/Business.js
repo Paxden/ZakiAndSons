@@ -18,8 +18,9 @@ const businessSchema = new mongoose.Schema(
     taxId: { type: String, trim: true, maxlength: 60 },
     footerNote: { type: String, trim: true, maxlength: 300 },
     currency: { type: String, default: 'NGN' },
-    // document numbers: PREFIX-YEAR-00001; counters.<year> counts that year's documents
-    numberPrefix: { type: String, default: 'DOC', uppercase: true, maxlength: 9 },
+    // document numbers: PREFIX-YEAR-00001; counters.<type><year> counts that type's documents for the year
+    receiptPrefix: { type: String, default: 'RCT', uppercase: true, maxlength: 9 },
+    invoicePrefix: { type: String, default: 'INV', uppercase: true, maxlength: 9 },
     counters: { type: mongoose.Schema.Types.Mixed, default: {} },
     theme: { type: String, enum: THEME_KEYS, default: 'classic' },
     // standard: quantity x price. gold: weight x karat x price per karat

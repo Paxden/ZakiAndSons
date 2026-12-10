@@ -26,7 +26,8 @@ export default function BusinessForm({ initial = {}, onSubmit, busy, error, subm
     website: initial.website || '',
     taxId: initial.taxId || '',
     currency: initial.currency || 'NGN',
-    numberPrefix: initial.numberPrefix || '',
+    receiptPrefix: initial.receiptPrefix || '',
+    invoicePrefix: initial.invoicePrefix || '',
     theme: initial.theme || 'classic',
     footerNote: initial.footerNote || '',
   });
@@ -234,20 +235,25 @@ export default function BusinessForm({ initial = {}, onSubmit, busy, error, subm
               ))}
             </select>
           </label>
-          <label>
-            Number prefix (up to 9 letters)
-            <input
-              value={f.numberPrefix}
-              onChange={(e) => setF((p) => ({ ...p, numberPrefix: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 9) }))}
-              maxLength={9}
-              placeholder="ZSR"
-              autoCapitalize="characters"
-              required
-            />
-            <span className="hint">
-              Documents are numbered {f.numberPrefix || 'ZSR'}-{new Date().getFullYear()}-00001. The year fills in by itself.
-            </span>
-          </label>
+          {[
+            ['receiptPrefix', 'Receipt prefix', 'ZSR'],
+            ['invoicePrefix', 'Invoice prefix', 'ZSI'],
+          ].map(([key, label, example]) => (
+            <label key={key}>
+              {label} (up to 9 letters)
+              <input
+                value={f[key]}
+                onChange={(e) => setF((p) => ({ ...p, [key]: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 9) }))}
+                maxLength={9}
+                placeholder={example}
+                autoCapitalize="characters"
+                required
+              />
+              <span className="hint">
+                Numbered {f[key] || example}-{new Date().getFullYear()}-00001. The year fills in by itself.
+              </span>
+            </label>
+          ))}
           <label className="span-2">
             Footer message on every document
             <input

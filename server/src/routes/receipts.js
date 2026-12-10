@@ -17,11 +17,11 @@ import { DOC_TYPES, docConfig, formatNumber, pdfFilename, prefixFor } from '../u
 const router = Router();
 router.use(requireAuth, requireBusiness);
 
-// Atomic counter per company and year => unique, sequential numbers such as ZSR-2026-00001
-async function nextNumber(businessId) {
+// Atomic counter per company, document type and year => unique, sequential numbers such as ZSR-2026-00001
+async function nextNumber(businessId, docType) {
   const year = new Date().getFullYear();
-  const business = await Business.findByIdAndUpdate(businessId, { $inc: { [`counters.${year}`]: 1 } }, { new: true });
-  return { business, receiptNumber: formatNumber(prefixFor(business), year, business.counters[year]) };
+  const business = await Business.findByIdAndUpdate(businessId, { $inc: { [`counters.${docType}${year}`]: 1 } }, { new: true });
+  return { business, receiptNumber: formatNumber(prefixFor(business, docType), year, business.counters[`${docType}${year}`]) };
 }
 
 async function findOwned(req, { withSignature = false } = {}) {
@@ -85,7 +85,7 @@ router.post('/', async (req, res) => {
   const input = parseReceiptInput(req.body);
   const totals = computeTotals(input.items, input);
 
-  const { business, receiptNumber } = await nextNumber(req.business._id);
+  const { business, receiptNumber } = await nextNumber(req.business._id, input.docType);
 
   const receipt = await Receipt.create({
     business: business._id,
@@ -204,7 +204,7 @@ router.post('/:id/convert', async (req, res) => {
   }
 
   try {
-    const { business, receiptNumber } = await nextNumber(req.business._id);
+    const { business, receiptNumber } = await nextNumber(req.business._id, 'receipt');
     const receipt = await Receipt.create({
       business: business._id,
       receiptNumber,

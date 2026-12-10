@@ -8,6 +8,8 @@ export const DOC_TYPES = {
     label: 'Receipt',
     noun: 'receipt',
     title: 'RECEIPT',
+    prefixField: 'receiptPrefix',
+    defaultPrefix: 'RCT',
     toLabel: 'BILLED TO',
     totalLabel: 'TOTAL PAID',
     signLabel: 'CUSTOMER SIGNATURE',
@@ -17,6 +19,8 @@ export const DOC_TYPES = {
     label: 'Invoice',
     noun: 'invoice',
     title: 'INVOICE',
+    prefixField: 'invoicePrefix',
+    defaultPrefix: 'INV',
     toLabel: 'BILL TO',
     totalLabel: 'AMOUNT DUE',
     signLabel: 'CUSTOMER SIGNATURE',
@@ -30,10 +34,13 @@ export const docConfig = (doc) => DOC_TYPES[docTypeOf(doc)];
 
 export const themeOf = (business) => (THEME_KEYS.includes(business?.theme) ? business.theme : 'classic');
 
-// One prefix per company (up to 9 letters or digits). Numbers read PREFIX-YEAR-00001; the year fills itself in
-// and the count restarts at 1 each year.
+// Receipts and invoices each have their own prefix (up to 9 letters or digits): ZSR-2026-00001 and ZSI-2026-00001.
+// The year fills itself in and each count restarts at 1 every year.
 export const MAX_PREFIX = 9;
-export const prefixFor = (business) => business?.numberPrefix || 'DOC';
+export const prefixFor = (business, docType) => {
+  const cfg = DOC_TYPES[docType] || DOC_TYPES.receipt;
+  return business?.[cfg.prefixField] || cfg.defaultPrefix;
+};
 
 export const formatNumber = (prefix, year, n) => `${prefix}-${year}-${String(n).padStart(5, '0')}`;
 
