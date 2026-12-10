@@ -48,7 +48,7 @@ export function normalizePhone(raw, country = 'Nigeria') {
 const fmtDay = (d) =>
   new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-// The sentence that says what the document is. Receipts thank for a purchase; invoices and quotations do not.
+// The sentence that says what the document is. Receipts thank for a purchase; invoices do not.
 function intro({ business, receipt }) {
   const cfg = docConfig(receipt);
   const total = formatMoney(receipt.total, receipt.currency);
@@ -56,10 +56,6 @@ function intro({ business, receipt }) {
   if (cfg.label === 'Invoice') {
     const due = receipt.dueDate ? ` Payment is due on ${fmtDay(receipt.dueDate)}.` : '';
     return { hello, text: `Here is invoice ${receipt.receiptNumber} (${total}) from ${business.businessName}.${due}` };
-  }
-  if (cfg.label === 'Quotation') {
-    const valid = receipt.dueDate ? ` It is valid until ${fmtDay(receipt.dueDate)}.` : '';
-    return { hello, text: `Here is our quotation ${receipt.receiptNumber} (${total}) from ${business.businessName}.${valid}` };
   }
   return { hello, text: `Thank you for your purchase from ${business.businessName}. Your receipt ${receipt.receiptNumber} (${total})` };
 }
@@ -79,10 +75,7 @@ export function buildFileMessage({ business, receipt }) {
 export function buildSignMessage({ business, receipt, url }) {
   const total = formatMoney(receipt.total, receipt.currency);
   const cfg = docConfig(receipt);
-  const ask =
-    cfg.label === 'Quotation'
-      ? `Please accept quotation ${receipt.receiptNumber} (${total}) by signing here:`
-      : `Please confirm you received ${cfg.noun} ${receipt.receiptNumber} (${total}) by signing here:`;
+  const ask = `Please confirm you received ${cfg.noun} ${receipt.receiptNumber} (${total}) by signing here:`;
   return `Hello ${receipt.customerName},\n\n${business.businessName} would like your signature. ${ask}\n${url}`;
 }
 

@@ -1,6 +1,6 @@
 # Receiptly (owner edition): one account, several companies
 
-A private copy of Receiptly for a business owner who runs more than one company. Sign up once, add each company (logo, details, bank account, signature), switch between them from the top bar, and write receipts, invoices and quotations from whichever company you pick.
+A private copy of Receiptly for a business owner who runs more than one company. Sign up once, add each company (logo, details, bank account, signature), switch between them from the top bar, and write receipts and invoices from whichever company you pick.
 
 **Stack:** MongoDB, Express 5, React 19 (Vite), Node. PDFs are made on the server with PDFKit.
 
@@ -8,13 +8,13 @@ A private copy of Receiptly for a business owner who runs more than one company.
 
 1. Create an account (name, email, password).
 2. A setup dialog opens before anything else: add your first company, then choose **Add another company** or **Start writing documents**. Up to 10 companies.
-3. Each company has its own logo, signatory name and title, **drawn signature**, bank details, currency, numbering (RCT / INV / QUO), PDF theme, and an item layout.
-4. **New document** asks which company (skipped if there is only one), then the type, then the form.
+3. Each company has its own logo, signatory name and title, **drawn signature**, bank details, currency, one number prefix (up to 9 letters, numbers look like `ZSR-2026-00001`), PDF theme, and an item layout.
+4. **New document** asks which company (skipped if there is only one), then receipt or invoice, then the form. When a customer pays an invoice, **Convert to receipt** makes the receipt with the same customer, items and total, and marks the invoice paid.
 5. Switch company any time from the top bar. The document list and numbering are per company.
 
 ## Gold layout
 
-A company set to "Gold and weighed goods" gets the layout from the boss's sheet: description, weight (g), karat, price per karat, row total = weight x karat x price. The PDF shows the total weight, subtotal, tax rate, total, and a payment details block (bank, account number, account name). A blank description repeats the row above, like a merged cell. Customers can have a company and address.
+A company set to "Gold and weighed goods" gets the layout from the boss's sheet: description, weight (g), karat, price per karat, row total = weight x karat x price. The PDF shows the total weight, subtotal, total, and a payment details block (bank, account number, account name). A blank description repeats the row above, like a merged cell. Customers can have a company and address.
 
 ## Credit line
 
@@ -50,7 +50,6 @@ On a receipt, **Ask customer to sign** sends a WhatsApp message with a link (`/s
 - **Phones:** the share sheet opens with the PDF attached. Choose WhatsApp, then the customer.
 - **Computers:** the PDF downloads and WhatsApp opens at the customer's chat (number taken from the receipt and converted using the business's country). Tap the paperclip and attach the PDF.
 - The same button is the share icon on each row of the receipts list, so a receipt can be sent again any time.
-- Under "Send a link instead" there is a link message and a Copy link button. Those use a short private link (`/r/<token>`) that needs no login. Set `PUBLIC_API_URL` if your API has a custom domain.
 
 WhatsApp does not let a website put a file into a chat on its own: a link can only carry text. Delivering the file automatically with no tap from the owner needs the paid WhatsApp Business Cloud API (a Meta business account, a dedicated number and approved message templates).
 
@@ -116,6 +115,7 @@ client/src
 | GET | `/api/public/receipts/:token/receipt.pdf` | public PDF by token |
 | POST | `/api/receipts/:id/send` | email the PDF (`{ email }` optional override) |
 | POST | `/api/receipts/:id/void` | void |
+| POST | `/api/receipts/:id/convert` | `{ paymentMethod }` turns an invoice into a receipt (409 if already converted) |
 
 ## Design
 
@@ -148,8 +148,8 @@ Customer address book, PDF templates/colours per business, staff accounts, passw
 
 ## Documents and styles
 
-- Receipts, invoices and quotations share one list. Each type has its own number sequence and prefix (Settings).
-- Invoices have a due date and quotations a "valid until" date. Only receipts count towards the dashboard totals.
+- Receipts and invoices share one list. Numbers run in one sequence per company and restart each year.
+- Invoices have a due date. Only receipts count towards the dashboard totals, so converting a paid invoice adds it once.
 - Three PDF styles (Classic, Modern, Minimal) are picked in Settings and applied to every document.
 - Older receipts have no `docType` and are treated as receipts. No migration is needed.
 - `/` goes straight to sign-in or the document list. Companies live under `/api/businesses`; the active one is sent as the `X-Business-Id` header.

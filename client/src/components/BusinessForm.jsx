@@ -26,9 +26,7 @@ export default function BusinessForm({ initial = {}, onSubmit, busy, error, subm
     website: initial.website || '',
     taxId: initial.taxId || '',
     currency: initial.currency || 'NGN',
-    receiptPrefix: initial.receiptPrefix || 'RCT',
-    invoicePrefix: initial.invoicePrefix || 'INV',
-    quotationPrefix: initial.quotationPrefix || 'QUO',
+    numberPrefix: initial.numberPrefix || '',
     theme: initial.theme || 'classic',
     footerNote: initial.footerNote || '',
   });
@@ -126,7 +124,7 @@ export default function BusinessForm({ initial = {}, onSubmit, busy, error, subm
             <input value={f.website} onChange={set('website')} maxLength={100} />
           </label>
           <label>
-            Reg / Tax ID (RC, TIN)
+            RC number
             <input value={f.taxId} onChange={set('taxId')} maxLength={60} />
           </label>
           <label className="span-2">
@@ -179,7 +177,7 @@ export default function BusinessForm({ initial = {}, onSubmit, busy, error, subm
                   Remove
                 </button>
               )}
-              <p className="hint">Printed above your name on every invoice, receipt and quotation from this company.</p>
+              <p className="hint">Printed above your name on every invoice and receipt from this company.</p>
             </div>
           </div>
         )}
@@ -202,7 +200,7 @@ export default function BusinessForm({ initial = {}, onSubmit, busy, error, subm
       </fieldset>
 
       <fieldset>
-        <legend>Payment details (invoices and quotations)</legend>
+        <legend>Payment details (shown on invoices)</legend>
         <div className="grid">
           <label>
             Bank name
@@ -221,7 +219,7 @@ export default function BusinessForm({ initial = {}, onSubmit, busy, error, subm
 
       <fieldset>
         <legend>Document style</legend>
-        <p className="hint">How your receipts, invoices and quotations look as PDFs. You can change it any time.</p>
+        <p className="hint">How your receipts and invoices look as PDFs. You can change it any time.</p>
         <ThemePicker value={f.theme} onChange={(theme) => setF((prev) => ({ ...prev, theme }))} />
       </fieldset>
 
@@ -237,16 +235,18 @@ export default function BusinessForm({ initial = {}, onSubmit, busy, error, subm
             </select>
           </label>
           <label>
-            Receipt number prefix
-            <input value={f.receiptPrefix} onChange={set('receiptPrefix')} maxLength={6} />
-          </label>
-          <label>
-            Invoice number prefix
-            <input value={f.invoicePrefix} onChange={set('invoicePrefix')} maxLength={6} />
-          </label>
-          <label>
-            Quotation number prefix
-            <input value={f.quotationPrefix} onChange={set('quotationPrefix')} maxLength={6} />
+            Number prefix (up to 9 letters)
+            <input
+              value={f.numberPrefix}
+              onChange={(e) => setF((p) => ({ ...p, numberPrefix: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 9) }))}
+              maxLength={9}
+              placeholder="ZSR"
+              autoCapitalize="characters"
+              required
+            />
+            <span className="hint">
+              Documents are numbered {f.numberPrefix || 'ZSR'}-{new Date().getFullYear()}-00001. The year fills in by itself.
+            </span>
           </label>
           <label className="span-2">
             Footer message on every document

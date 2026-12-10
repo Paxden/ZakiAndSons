@@ -53,16 +53,13 @@ export function parseReceiptInput(body = {}) {
   const discount = Number(body.discount || 0);
   if (!(discount >= 0)) errors.push('Discount must be 0 or more');
 
-  const taxRate = Number(body.taxRate || 0);
-  if (!(taxRate >= 0 && taxRate <= 100)) errors.push('Tax rate must be between 0 and 100');
-
   const paymentMethod = clean(body.paymentMethod) || 'Cash';
   if (!PAYMENT_METHODS.includes(paymentMethod)) errors.push('Payment method is not valid');
 
   const date = body.date ? new Date(body.date) : new Date();
   if (Number.isNaN(date.getTime())) errors.push('Date is not valid');
 
-  // optional: invoice due date / quotation valid-until
+  // optional: invoice due date
   let dueDate;
   if (clean(body.dueDate)) {
     dueDate = new Date(body.dueDate);
@@ -81,7 +78,6 @@ export function parseReceiptInput(body = {}) {
     itemMode,
     items,
     discount,
-    taxRate,
     paymentMethod,
     notes: clean(body.notes).slice(0, 500),
     date,

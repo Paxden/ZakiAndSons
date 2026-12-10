@@ -3,7 +3,7 @@ import Icon from './Icon.jsx';
 import { addDaysLocal, computeTotals, formatMoney, todayLocal } from '../money.js';
 import { DOC_TYPES } from '../docTypes.js';
 
-const PAYMENT_METHODS = ['Cash', 'Bank Transfer', 'POS', 'Card', 'Cheque', 'Other'];
+import { PAYMENT_METHODS } from '../paymentMethods.js';
 // amounts inside the table drop the currency code (it is in the column heading) so phones have room
 const plain = (n) => Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const emptyDraft = (gold) => (gold ? { description: '', quantity: '', karat: '', rate: '' } : { description: '', quantity: '1', unit: '', unitPrice: '' });
@@ -24,7 +24,6 @@ export default function ReceiptForm({ docType = 'receipt', itemMode = 'standard'
     customerPhone: '',
     customerCompany: '',
     customerAddress: '',
-    taxRate: '',
     paymentMethod: 'Cash',
     discount: '',
     notes: '',
@@ -40,8 +39,8 @@ export default function ReceiptForm({ docType = 'receipt', itemMode = 'standard'
   const setField = (key) => (e) => setDraft((prev) => ({ ...prev, [key]: e.target.value }));
 
   const totals = useMemo(
-    () => computeTotals(asLines(items, gold), { discount: Number(form.discount) || 0, taxRate: Number(form.taxRate) || 0 }),
-    [items, gold, form.discount, form.taxRate],
+    () => computeTotals(asLines(items, gold), { discount: Number(form.discount) || 0 }),
+    [items, gold, form.discount],
   );
   const totalWeight = useMemo(() => items.reduce((sum, i) => sum + (Number(i.quantity) || 0), 0), [items]);
   const rowTotal = (it) => Number(it.quantity) * six(Number(it.karat) * Number(it.rate));
@@ -313,10 +312,6 @@ export default function ReceiptForm({ docType = 'receipt', itemMode = 'standard'
             Discount ({currency})
             <input type="number" min="0" step="any" value={form.discount} onChange={set('discount')} />
           </label>
-          <label>
-            Tax rate (%)
-            <input type="number" min="0" max="100" step="any" value={form.taxRate} onChange={set('taxRate')} />
-          </label>
           <label className="span-2">
             Notes (optional)
             <textarea rows={2} maxLength={500} value={form.notes} onChange={set('notes')} />
@@ -339,12 +334,6 @@ export default function ReceiptForm({ docType = 'receipt', itemMode = 'standard'
           <div>
             <span>Discount</span>
             <span>-{formatMoney(totals.discount, currency)}</span>
-          </div>
-        )}
-        {totals.tax > 0 && (
-          <div>
-            <span>Tax ({Number(form.taxRate)}%)</span>
-            <span>{formatMoney(totals.tax, currency)}</span>
           </div>
         )}
         <div className="grand">

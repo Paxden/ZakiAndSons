@@ -36,7 +36,6 @@ export default function Sign() {
 
   const money = (n) => formatMoney(n, data.currency);
   const noun = (data?.docLabel || 'Receipt').toLowerCase();
-  const isQuote = data?.docType === 'quotation';
 
   return (
     <>
@@ -55,7 +54,7 @@ export default function Sign() {
 
         {data && (
           <section className="card">
-            <h1>{isQuote ? 'Accept your quotation' : `Confirm your ${noun}`}</h1>
+            <h1>{`Confirm your ${noun}`}</h1>
             <p className="muted">
               {data.businessName} · {data.receiptNumber} · {formatDate(data.date)}
             </p>
@@ -99,7 +98,7 @@ export default function Sign() {
             ) : (
               <>
                 <h2 className="sign-title">Sign below, {data.customerName}</h2>
-                <p className="hint">{isQuote ? `By signing you accept this quotation from ${data.businessName}.` : 'By signing you confirm you received the items above.'}</p>
+                <p className="hint">By signing you confirm you received the items above.</p>
                 <SignaturePad onSave={save} busy={busy} saveLabel="Confirm and sign" />
                 {error && (
                   <p className="error" role="alert">

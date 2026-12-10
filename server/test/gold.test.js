@@ -33,11 +33,11 @@ test('gold rows inherit the description above and keep karat and rate', () => {
   assert.deepEqual([items[1].karat, items[1].rate, items[1].unit], [22.46, 7250, 'g']);
 });
 
-test('tax rate is applied on top of the gold subtotal', () => {
-  const input = parseReceiptInput(goldBody({ taxRate: 7.5 }));
+test('there is no tax: total equals subtotal less discount', () => {
+  const input = parseReceiptInput(goldBody({ taxRate: 7.5 })); // an old client sending a rate is ignored
   const t = computeTotals(input.items, input);
-  assert.equal(t.tax, 52817186.48);
-  assert.equal(t.total, 757046339.58);
+  assert.equal(t.total, 704229153.1);
+  assert.equal(t.tax, undefined);
 });
 
 test('gold rows need weight, karat and a first description', () => {

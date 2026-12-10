@@ -1,4 +1,4 @@
-// Mirrors server/src/utils/docTypes.js: the three documents and the three PDF styles.
+// Mirrors server/src/utils/docTypes.js: the two documents and the three PDF styles.
 export const DOC_TYPES = {
   receipt: {
     label: 'Receipt',
@@ -22,17 +22,6 @@ export const DOC_TYPES = {
     defaultDays: 7,
     sent: 'Send it to your customer below.',
   },
-  quotation: {
-    label: 'Quotation',
-    plural: 'Quotations',
-    noun: 'quotation',
-    icon: 'quote',
-    blurb: 'A price offer before the customer decides to buy.',
-    totalLabel: 'Quote total',
-    dateLabel: 'Valid until',
-    defaultDays: 14,
-    sent: 'Send it to your customer below.',
-  },
 };
 export const DOC_TYPE_KEYS = Object.keys(DOC_TYPES);
 export const docTypeOf = (doc) => (DOC_TYPES[doc?.docType] ? doc.docType : 'receipt');
@@ -54,10 +43,6 @@ export function fileMessage({ businessName, docType, number, customerName, total
   if (docType === 'invoice') {
     const due = dueDate ? ` Payment is due on ${fmtDay(dueDate)}.` : '';
     return `${hello}Here is invoice ${number} (${total}) from ${businessName}.${due}\nThe PDF is attached.`;
-  }
-  if (docType === 'quotation') {
-    const valid = dueDate ? ` It is valid until ${fmtDay(dueDate)}.` : '';
-    return `${hello}Here is our quotation ${number} (${total}) from ${businessName}.${valid}\nThe PDF is attached.`;
   }
   return `${hello}Thank you for your purchase from ${businessName}. Your receipt ${number} (${total}) is attached.`;
 }

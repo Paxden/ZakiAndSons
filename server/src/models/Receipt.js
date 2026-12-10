@@ -20,11 +20,11 @@ const itemSchema = new mongoose.Schema(
 const receiptSchema = new mongoose.Schema(
   {
     business: { type: mongoose.Schema.Types.ObjectId, ref: 'Business', required: true, index: true },
-    // receipt, invoice or quotation. Records saved before this field existed are receipts.
+    // receipt or invoice. Records saved before this field existed are receipts.
     docType: { type: String, enum: DOC_TYPE_KEYS, default: 'receipt' },
     receiptNumber: { type: String, required: true },
     date: { type: Date, default: Date.now },
-    // invoices: payment due date. quotations: valid until.
+    // invoices: payment due date.
     dueDate: Date,
     customerName: { type: String, required: true, trim: true, maxlength: 120 },
     customerEmail: { type: String, trim: true, lowercase: true },
@@ -35,14 +35,16 @@ const receiptSchema = new mongoose.Schema(
     items: { type: [itemSchema], validate: (v) => v.length > 0 },
     subtotal: { type: Number, required: true },
     discount: { type: Number, default: 0 },
-    taxRate: { type: Number, default: 0 },
-    tax: { type: Number, default: 0 },
     total: { type: Number, required: true },
     currency: { type: String, default: 'NGN' },
     paymentMethod: { type: String, enum: PAYMENT_METHODS, default: 'Cash' },
     notes: { type: String, trim: true, maxlength: 500 },
     status: { type: String, enum: ['issued', 'void'], default: 'issued' },
     voidedAt: Date,
+    // an invoice turned into a receipt once it is paid: the two point at each other
+    convertedTo: { type: mongoose.Schema.Types.ObjectId, ref: 'Receipt' },
+    convertedAt: Date,
+    convertedFrom: { type: mongoose.Schema.Types.ObjectId, ref: 'Receipt' },
     emailedTo: String,
     emailedAt: Date,
     // Random, unguessable token for the public PDF link shared on WhatsApp

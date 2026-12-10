@@ -10,7 +10,7 @@ export const clean = (v) => String(v ?? '').trim();
 
 export function pickProfileFields(body) {
   const currency = clean(body.currency).toUpperCase();
-  const prefixOf = (v, fallback) => clean(v).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || fallback;
+  const prefixOf = (v, fallback) => clean(v).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 9) || fallback;
   const theme = clean(body.theme).toLowerCase();
   return {
     ownerName: clean(body.ownerName).slice(0, 120),
@@ -28,9 +28,7 @@ export function pickProfileFields(body) {
     taxId: clean(body.taxId).slice(0, 60),
     footerNote: clean(body.footerNote).slice(0, 300),
     currency: CURRENCIES.includes(currency) ? currency : 'NGN',
-    receiptPrefix: prefixOf(body.receiptPrefix, 'RCT'),
-    invoicePrefix: prefixOf(body.invoicePrefix, 'INV'),
-    quotationPrefix: prefixOf(body.quotationPrefix, 'QUO'),
+    numberPrefix: prefixOf(body.numberPrefix, 'DOC'),
     theme: THEME_KEYS.includes(theme) ? theme : 'classic',
   };
 }
@@ -72,9 +70,7 @@ export function toPublicBusiness(b) {
     taxId: b.taxId,
     footerNote: b.footerNote,
     currency: b.currency,
-    receiptPrefix: b.receiptPrefix,
-    invoicePrefix: b.invoicePrefix || 'INV',
-    quotationPrefix: b.quotationPrefix || 'QUO',
+    numberPrefix: b.numberPrefix || 'DOC',
     theme: THEME_KEYS.includes(b.theme) ? b.theme : 'classic',
     hasLogo: Boolean(b.logoType),
   };

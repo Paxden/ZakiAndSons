@@ -50,7 +50,7 @@ const formatDate = (d) =>
   new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 /**
- * Builds the PDF (receipt, invoice or quotation, in the business's chosen theme) and resolves with a Buffer.
+ * Builds the PDF (receipt or invoice, in the business's chosen theme) and resolves with a Buffer.
  * `business` needs the profile fields plus (optionally) `logoData` (Buffer) and `theme`.
  */
 export function buildReceiptPdf({ business, receipt }) {
@@ -100,7 +100,7 @@ function detailLines(business) {
     business.phone && `Tel: ${business.phone}`,
     business.email,
     business.website,
-    business.taxId && `Reg / Tax ID: ${business.taxId}`,
+    business.taxId && `RC: ${business.taxId}`,
   ].filter(Boolean);
 }
 
@@ -205,7 +205,7 @@ function render(doc, business, receipt) {
 
   let y = drawHeader(doc, T, cfg, business, receipt);
 
-  // ---- Billed to / payment method (receipts) or due date (invoices, quotations)
+  // ---- Billed to / payment method (receipts) or due date (invoices)
   doc.font('Helvetica-Bold').fontSize(8).fillColor(T.muted).text(cfg.toLabel, M, y);
   doc.font('Helvetica-Bold').fontSize(11).fillColor(T.ink).text(receipt.customerName, M, y + 13, { width: 280 });
   doc.font('Helvetica').fontSize(9).fillColor(T.muted);
@@ -293,7 +293,6 @@ function render(doc, business, receipt) {
   // ---- Totals (right). Values get the full width so a nine-digit total never wraps.
   const rows = [['Subtotal', money(receipt.subtotal)]];
   if (receipt.discount > 0) rows.push(['Discount', `-${money(receipt.discount)}`]);
-  if (receipt.taxRate > 0) rows.push([`Tax (${receipt.taxRate}%)`, money(receipt.tax)]);
   const BOX_X = 300;
   for (const [label, value] of rows) {
     doc.font('Helvetica').fontSize(10).fillColor(T.muted).text(label, BOX_X, y, { width: 90 });

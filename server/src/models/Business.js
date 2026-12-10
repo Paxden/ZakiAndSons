@@ -18,16 +18,13 @@ const businessSchema = new mongoose.Schema(
     taxId: { type: String, trim: true, maxlength: 60 },
     footerNote: { type: String, trim: true, maxlength: 300 },
     currency: { type: String, default: 'NGN' },
-    receiptPrefix: { type: String, default: 'RCT', uppercase: true, maxlength: 6 },
-    receiptCounter: { type: Number, default: 0 },
-    invoicePrefix: { type: String, default: 'INV', uppercase: true, maxlength: 6 },
-    invoiceCounter: { type: Number, default: 0 },
-    quotationPrefix: { type: String, default: 'QUO', uppercase: true, maxlength: 6 },
-    quotationCounter: { type: Number, default: 0 },
+    // document numbers: PREFIX-YEAR-00001; counters.<year> counts that year's documents
+    numberPrefix: { type: String, default: 'DOC', uppercase: true, maxlength: 9 },
+    counters: { type: mongoose.Schema.Types.Mixed, default: {} },
     theme: { type: String, enum: THEME_KEYS, default: 'classic' },
     // standard: quantity x price. gold: weight x karat x price per karat
     itemMode: { type: String, enum: ['standard', 'gold'], default: 'standard' },
-    // printed on invoices and quotations so the customer knows where to pay
+    // printed on invoices so the customer knows where to pay
     bankName: { type: String, trim: true, maxlength: 80 },
     accountNumber: { type: String, trim: true, maxlength: 40 },
     accountName: { type: String, trim: true, maxlength: 120 },

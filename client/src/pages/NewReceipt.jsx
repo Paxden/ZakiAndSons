@@ -6,7 +6,7 @@ import ReceiptForm from '../components/ReceiptForm.jsx';
 import api, { errorMessage } from '../api.js';
 import { DOC_TYPES, DOC_TYPE_KEYS } from '../docTypes.js';
 
-// Step 1: pick receipt, invoice or quotation (?type=...). Step 2: the form for that type.
+// Step 1: pick receipt or invoice (?type=...). Step 2: the form for that type.
 export default function NewDocument() {
   const { business, businesses, switchBusiness } = useAuth();
   const navigate = useNavigate();
@@ -50,7 +50,7 @@ export default function NewDocument() {
             >
               {b.logoDataUrl ? <img src={b.logoDataUrl} alt="" className="company-logo" /> : <Icon name="receipt" size={28} />}
               <strong>{b.businessName}</strong>
-              <span>{b.ownerName || b.city || ' '}</span>
+              {(b.ownerName || b.city) && <span>{b.ownerName || b.city}</span>}
             </button>
           ))}
         </div>
