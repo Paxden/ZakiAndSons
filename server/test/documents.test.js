@@ -114,8 +114,8 @@ test('items keep an optional unit and the PDF prints it', async () => {
   assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
 });
 
-test('conversion fields live on the receipt model', async () => {
+test('quotation and tax are gone from the receipt model', async () => {
   const { default: Receipt } = await import('../src/models/Receipt.js');
-  for (const path of ['convertedTo', 'convertedFrom', 'convertedAt']) assert.ok(Receipt.schema.path(path), path);
   assert.equal(Receipt.schema.path('tax'), undefined);
+  assert.equal(Receipt.schema.path('convertedTo'), undefined);
 });

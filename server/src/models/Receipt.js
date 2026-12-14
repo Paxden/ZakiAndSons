@@ -42,9 +42,6 @@ const receiptSchema = new mongoose.Schema(
     status: { type: String, enum: ['issued', 'void'], default: 'issued' },
     voidedAt: Date,
     // an invoice turned into a receipt once it is paid: the two point at each other
-    convertedTo: { type: mongoose.Schema.Types.ObjectId, ref: 'Receipt' },
-    convertedAt: Date,
-    convertedFrom: { type: mongoose.Schema.Types.ObjectId, ref: 'Receipt' },
     emailedTo: String,
     emailedAt: Date,
     // Random, unguessable token for the public PDF link shared on WhatsApp

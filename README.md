@@ -9,7 +9,7 @@ A private copy of Receiptly for a business owner who runs more than one company.
 1. Create an account (name, email, password).
 2. A setup dialog opens before anything else: add your first company, then choose **Add another company** or **Start writing documents**. Up to 10 companies.
 3. Each company has its own logo, signatory name and title, **drawn signature**, bank details, currency, one number prefix (up to 9 letters, numbers look like `ZSR-2026-00001`), PDF theme, and an item layout.
-4. **New document** asks which company (skipped if there is only one), then receipt or invoice, then the form. When a customer pays an invoice, **Convert to receipt** makes the receipt with the same customer, items and total, and marks the invoice paid.
+4. **New document** asks which company (skipped if there is only one), then receipt or invoice, then the form.
 5. Switch company any time from the top bar. The document list and numbering are per company.
 
 ## Gold layout
@@ -115,7 +115,6 @@ client/src
 | GET | `/api/public/receipts/:token/receipt.pdf` | public PDF by token |
 | POST | `/api/receipts/:id/send` | email the PDF (`{ email }` optional override) |
 | POST | `/api/receipts/:id/void` | void |
-| POST | `/api/receipts/:id/convert` | `{ paymentMethod }` turns an invoice into a receipt (409 if already converted) |
 
 ## Design
 
@@ -149,7 +148,7 @@ Customer address book, PDF templates/colours per business, staff accounts, passw
 ## Documents and styles
 
 - Receipts and invoices share one list. Numbers run in one sequence per company and restart each year.
-- Invoices have a due date. Only receipts count towards the dashboard totals, so converting a paid invoice adds it once.
+- Invoices have a due date. Only receipts count towards the dashboard totals; invoices do not.
 - Three PDF styles (Classic, Modern, Minimal) are picked in Settings and applied to every document.
 - Older receipts have no `docType` and are treated as receipts. No migration is needed.
 - `/` goes straight to sign-in or the document list. Companies live under `/api/businesses`; the active one is sent as the `X-Business-Id` header.

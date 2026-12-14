@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import Icon from '../components/Icon.jsx';
 import { canShareFiles, sharePdfFile } from '../shareReceipt.js';
 import api, { errorMessage } from '../api.js';
+import SendDialog from '../components/SendDialog.jsx';
 import { TableSkeleton, Skeleton } from '../components/Skeleton.jsx';
 import { useToast } from '../toast.jsx';
 import { formatDate, formatMoney, formatMoneyShort } from '../money.js';
@@ -10,14 +11,13 @@ import { DOC_TYPES, DOC_TYPE_KEYS, docConfig, pdfName } from '../docTypes.js';
 
 function statusBadge(r) {
   if (r.status === 'void') return <span className="badge bad">Void</span>;
-  if (r.convertedTo) return <span className="badge good">Paid</span>;
   if (r.sharedAt || r.emailedAt) return <span className="badge good">{r.sharedAt ? 'Shared' : 'Emailed'}</span>;
   return <span className="badge">Issued</span>;
 }
 
 
 // One table row. Memoised: the list only re-renders the row whose data or busy state changed.
-const DocRow = memo(function DocRow({ r, busy, onShare, onEmail, onOpen }) {
+const DocRow = memo(function DocRow({ r, busy, onSend, onOpen }) {
   const noun = docConfig(r).noun;
   return (
     // the whole row opens the document; the buttons inside keep their own jobs
@@ -37,30 +37,15 @@ const DocRow = memo(function DocRow({ r, busy, onShare, onEmail, onOpen }) {
       <td className="col-status">{statusBadge(r)}</td>
       <td className="row-actions">
         {r.status !== 'void' && (
-          <>
-            <button
-              type="button"
-              className="icon-btn"
-              title="Send PDF on WhatsApp"
-              aria-label={`Send ${noun} ${r.receiptNumber} PDF on WhatsApp`}
-              disabled={busy}
-              onClick={() => onShare(r)}
-            >
-              <Icon name="share" />
-            </button>
-            {r.customerEmail && (
-              <button
-                type="button"
-                className="icon-btn"
-                title={`Email to ${r.customerEmail}`}
-                aria-label={`Email ${noun} ${r.receiptNumber} to ${r.customerEmail}`}
-                disabled={busy}
-                onClick={() => onEmail(r)}
-              >
-                <Icon name="mail" />
-              </button>
-            )}
-          </>
+          <button
+            type="button"
+            className="btn btn-secondary row-send"
+            aria-label={`Send ${noun} ${r.receiptNumber}`}
+            disabled={busy}
+            onClick={() => onSend(r)}
+          >
+            <Icon name="share" /> <span>Send</span>
+          </button>
         )}
       </td>
     </tr>
@@ -79,6 +64,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [busyId, setBusyId] = useState(null);
+  const [sending, setSending] = useState(null); // the document whose send dialog is open
   const busyRef = useRef(false); // one share or email at a time, even on a fast double tap
 
   // totals and the list load at the same time; each request is cancelled if the page changes first
@@ -177,8 +163,24 @@ export default function Dashboard() {
     [patch, toast],
   );
 
+  const closeSend = useCallback(() => setSending(null), []);
   return (
     <>
+      {sending && (
+        <SendDialog
+          doc={sending}
+          busy={busyId === sending._id}
+          onClose={closeSend}
+          onWhatsApp={(r) => {
+            setSending(null);
+            shareWhatsApp(r);
+          }}
+          onEmail={(r) => {
+            setSending(null);
+            emailReceipt(r);
+          }}
+        />
+      )}
       <div className="page-head">
         <h1>Documents</h1>
         <Link to="/documents/new" className="btn">
@@ -265,7 +267,7 @@ export default function Dashboard() {
               </thead>
               <tbody>
                 {data.receipts.map((r) => (
-                  <DocRow key={r._id} r={r} busy={busyId === r._id} onShare={shareWhatsApp} onEmail={emailReceipt} onOpen={openDoc} />
+                  <DocRow key={r._id} r={r} busy={busyId === r._id} onSend={setSending} onOpen={openDoc} />
                 ))}
               </tbody>
             </table>
