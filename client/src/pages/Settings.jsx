@@ -58,9 +58,9 @@ export default function Settings() {
             {b.businessName}
           </button>
         ))}
-        <button type="button" role="tab" aria-selected={adding} className={`add${adding ? ' on' : ''}`} onClick={() => { setError(''); setParams({ new: '1' }); }}>
+        {/* <button type="button" role="tab" aria-selected={adding} className={`add${adding ? ' on' : ''}`} onClick={() => { setError(''); setParams({ new: '1' }); }}>
           <Icon name="plus" size={16} /> Add company
-        </button>
+        </button> */}
       </div>
       <p className="muted">
         {adding
