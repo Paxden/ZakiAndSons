@@ -54,7 +54,7 @@ export default function CompanySwitcher() {
             </li>
           ))}
           <li role="presentation">
-            <button
+            {/* <button
               type="button"
               className="add"
               onClick={() => {
@@ -63,7 +63,7 @@ export default function CompanySwitcher() {
               }}
             >
               <Icon name="plus" size={16} /> <span>Add company</span>
-            </button>
+            </button> */}
           </li>
         </ul>
       )}
