@@ -17,25 +17,7 @@ async function companiesOf(userId) {
 
 const publicUser = (u) => ({ id: u._id, name: u.name, email: u.email });
 
-// Creating the account only needs who you are. Companies are added right after, inside the app.
-router.post('/register', async (req, res) => {
-  const body = req.body || {};
-  const name = clean(body.name).slice(0, 120);
-  const email = clean(body.email).toLowerCase();
-  const password = String(body.password || '');
-
-  const errors = [];
-  if (!name) errors.push('Your name is required');
-  if (!EMAIL_RE.test(email)) errors.push('A valid email is required');
-  if (password.length < 8) errors.push('Password must be at least 8 characters');
-  if (body.confirmPassword !== undefined && body.confirmPassword !== password) errors.push('Passwords do not match');
-  if (errors.length) throw new HttpError(400, errors[0], errors);
-
-  if (await User.exists({ email })) throw new HttpError(409, 'An account with this email already exists');
-
-  const user = await User.create({ name, email, password: await bcrypt.hash(password, 12) });
-  res.status(201).json({ token: signToken(user._id), user: publicUser(user), businesses: [] });
-});
+// There is no public sign-up: this is a private app. Accounts are created by the owner with `npm run create-user`.
 
 router.post('/login', async (req, res) => {
   const email = clean(req.body?.email).toLowerCase();

@@ -1,4 +1,8 @@
-export default function Logo({ size = 30, tone = 'ink', word = true }) {
+// Receipt glyph (zigzag tear-off edge, two ink lines, one red line) + wordmark, with the company name under it.
+// tone="ink" for cream backgrounds, tone="light" for the navy panel. Pass sub={null} for the wordmark alone.
+export const BRAND_SUB = 'Zaki and Sons';
+
+export default function Logo({ size = 30, tone = 'ink', word = true, sub = BRAND_SUB }) {
   return (
     <span className={`logo logo-${tone}`}>
       <svg width={size * 0.8} height={size} viewBox="0 0 24 30" aria-hidden="true" focusable="false">
@@ -9,7 +13,7 @@ export default function Logo({ size = 30, tone = 'ink', word = true }) {
       {word && (
         <span className="logo-text">
           <span className="logo-word">ReceipTap</span>
-          <small className="logo-sub">Zaki and Sons</small>
+          {sub && <span className="logo-sub">{sub}</span>}
         </span>
       )}
     </span>

@@ -30,7 +30,6 @@ export default function Login() {
     <AuthLayout
       title="Welcome back"
       subtitle="Sign in to write and send documents."
-    
     >
       <form onSubmit={submit} className="form" aria-busy={busy}>
         <label>

@@ -1,12 +1,12 @@
-# Receiptly (owner edition): one account, several companies
+# ReceipTap (owner edition): one account, several companies
 
-A private copy of Receiptly for a business owner who runs more than one company. Sign up once, add each company (logo, details, bank account, signature), switch between them from the top bar, and write receipts and invoices from whichever company you pick.
+A private copy of ReceipTap for a business owner who runs more than one company. There is no public sign-up: the owner account is created once (see below). Add each company (logo, details, bank account, signature), switch between them from the top bar, and write receipts and invoices from whichever company you pick.
 
 **Stack:** MongoDB, Express 5, React 19 (Vite), Node. PDFs are made on the server with PDFKit.
 
 ## How it works
 
-1. Create an account (name, email, password).
+1. The owner account is created with `npm run create-user` (see "Accounts" below), then you sign in.
 2. A setup dialog opens before anything else: add your first company, then choose **Add another company** or **Start writing documents**. Up to 10 companies.
 3. Each company has its own logo, signatory name and title, **drawn signature**, bank details, currency, one number prefix (up to 9 letters, numbers look like `ZSR-2026-00001`), PDF theme, and an item layout.
 4. **New document** asks which company (skipped if there is only one), then receipt or invoice, then the form.
@@ -90,15 +90,14 @@ server/src
   utils/        pdf.js (receipt layout), mailer.js, money.js, validation
 server/test     node:test unit tests (maths, validation, PDF generation)
 client/src
-  pages/        Login, Register, Dashboard, NewReceipt, ReceiptView, Settings
-  components/   BusinessForm (shared by Register and Settings)
+  pages/        Login, Dashboard, NewReceipt, ReceiptView, Settings
+  components/   BusinessForm (shared by Onboarding and Settings)
 ```
 
 ## API summary
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| POST | `/api/auth/register` | JSON `{ name, email, password, confirmPassword }`, creates the account only |
 | POST | `/api/auth/login` | JSON `{ email, password }` |
 | GET / POST / PUT | `/api/businesses`, `/api/businesses/:id` | companies (multipart, `signature` PNG data URL, `removeSignature`, `removeLogo`) |
 | GET | `/api/receipts` | list (`?q=&page=`) |
@@ -168,3 +167,24 @@ in-memory rate limiter, so add Redis for that before running several instances).
 
 Do on the hosts: put the Render service in the same region as the Atlas cluster, keep the API warm if cold starts
 matter, and turn on Vercel Speed Insights for real-user numbers.
+
+## Accounts
+
+There is no "Create account" page or endpoint. Make the owner account from the `server` folder (it asks for the password and hides what you type; it uses `MONGODB_URI` from `server/.env`):
+
+```powershell
+npm run create-user -- --email boss@example.com --name "Boss Name"
+```
+
+Running it again for the same email resets that account's password.
+
+## Moving an account from another database
+
+If the owner's account, companies (logo, signature, bank details) and documents were created on a different server's database, copy them over without losing anything:
+
+1. In `server/`, create a file `.env.copy` (git ignores it) with `SOURCE_MONGODB_URI=` (the old database) and `TARGET_MONGODB_URI=` (this app's new database, a different database name).
+2. Preview, which changes nothing: `npm run copy-account -- --email boss@example.com`
+3. Copy: `npm run copy-account -- --email boss@example.com --apply`
+4. Delete `.env.copy`.
+
+The old database is only read. Ids, signatures, passwords and document numbering counters are copied as they are, and the copy can be repeated safely.

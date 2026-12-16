@@ -113,12 +113,11 @@ test('reset: a made-up token is rejected', async () => {
   assert.equal(res.status, 400);
 });
 
-test('register: mismatched confirm password is rejected before touching the database', async () => {
+test('register: there is no public sign-up any more', async () => {
   const res = await realFetch(`${base}/api/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: 'X', email: 'x@example.com', password: 'longenough1', confirmPassword: 'different11' }),
+    body: JSON.stringify({ name: 'X', email: 'x@example.com', password: 'longenough1' }),
   });
-  assert.equal(res.status, 400);
-  assert.match((await res.json()).message, /do not match/);
+  assert.equal(res.status, 404);
 });

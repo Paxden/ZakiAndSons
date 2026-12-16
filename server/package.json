@@ -10,7 +10,9 @@
     "dev": "nodemon src/index.js",
     "start": "node src/index.js",
     "test": "node --test",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "copy-account": "node scripts/copy-account.js",
+    "create-user": "node scripts/create-user.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

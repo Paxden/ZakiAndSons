@@ -53,7 +53,7 @@ export default function AuthLayout({ title, subtitle, children, footer, wide = f
   return (
     <div className={`auth${wide ? ' auth-wide' : ''}`}>
       <aside className="auth-panel">
-        <Link to="/" aria-label="Receiptly home">
+        <Link to="/" aria-label="ReceipTap home">
           <Logo tone="light" />
         </Link>
         <div className="auth-pitch">
@@ -67,7 +67,7 @@ export default function AuthLayout({ title, subtitle, children, footer, wide = f
           <h1>{title}</h1>
           <p className="lede">{subtitle}</p>
           {children}
-          <p className="auth-foot">{footer}</p>
+          {footer && <p className="auth-foot">{footer}</p>}
           <PoweredBy className="auth-powered" />
         </div>
       </main>

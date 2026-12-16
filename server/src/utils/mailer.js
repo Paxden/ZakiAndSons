@@ -191,8 +191,8 @@ export async function sendPasswordResetEmail({ to, link }) {
   return sendEmail({
     to,
     msg: {
-      name: 'Receiptly',
-      subject: 'Reset your Receiptly password',
+      name: 'ReceipTap',
+      subject: 'Reset your ReceipTap password',
       text: `Someone asked to reset the password for this account.\n\nChoose a new password here (the link works once and expires in 1 hour):\n${link}\n\nIf this was not you, ignore this email and your password stays the same.`,
       html: `<p>Someone asked to reset the password for this account.</p>
 <p><a href="${safe}">Choose a new password</a></p>

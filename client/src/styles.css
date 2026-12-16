@@ -1,4 +1,4 @@
-/* Receiptly: paper, ink and a stamp. See /DESIGN.md for the reasoning.
+/* ReceipTap: paper, ink and a stamp. See /DESIGN.md for the reasoning.
    60% cream (surfaces) / 30% navy (text, bars, panels) / 10% red (stamp, accents, calls to action) */
 
 :root {
@@ -131,7 +131,7 @@ a:hover {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 .logo-ink {
   color: var(--navy);
@@ -141,12 +141,10 @@ a:hover {
   color: var(--cream);
   --logo-line: var(--navy);
 }
-
 .logo-text {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  line-height: 1;
+  line-height: 1.05;
 }
 .logo-word {
   font-family: var(--font-head);
@@ -155,12 +153,13 @@ a:hover {
   letter-spacing: -0.02em;
 }
 .logo-sub {
-  margin-top: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  opacity: 0.75;
+  margin-top: 3px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  opacity: 0.9;
 }
+
 /* ---------- app shell ---------- */
 .topbar {
   background: var(--navy);

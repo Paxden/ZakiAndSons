@@ -1,4 +1,4 @@
-# Receiptly design system
+# ReceipTap design system (owner edition)
 
 **Idea: paper, ink and a stamp.** A receipt is cream paper, printed in dark ink, and marked paid with a red stamp. The interface uses exactly those three things and nothing else, so it feels like stationery rather than a generic SaaS dashboard.
 
@@ -48,7 +48,7 @@ Palette split (by visual area, not by token count):
 
 ## Spacing, shape, depth
 
-- Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64. Content width 1040px; forms 720px; auth form 440px (register 640px).
+- Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64. Content width 1040px; forms 720px; auth form 440px.
 - Radius: 8px on controls, 12px on cards, pill on badges. One of each, no others.
 - Depth: none, except the receipt slip on the auth panel (the one memorable object). Cards are separated by a hairline border.
 

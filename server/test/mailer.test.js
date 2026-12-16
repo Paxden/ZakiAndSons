@@ -35,7 +35,7 @@ test('isMailConfigured needs a complete set of settings', () => {
 });
 
 test('Brevo: sends the right request with the PDF attached', async () => {
-  resetEnv({ BREVO_API_KEY: 'secret-key', MAIL_FROM: 'Receiptly <noreply@example.com>' });
+  resetEnv({ BREVO_API_KEY: 'secret-key', MAIL_FROM: 'ReceipTap <noreply@example.com>' });
   let seen;
   globalThis.fetch = async (url, init) => {
     seen = { url, init, body: JSON.parse(init.body) };

@@ -54,8 +54,6 @@ export function AuthProvider({ children }) {
     [start],
   );
 
-  const register = useCallback(async (fields) => start((await api.post('/auth/register', fields)).data), [start]);
-
   const logout = useCallback(() => {
     localStorage.removeItem('token');
     localStorage.removeItem('activeBusiness');
@@ -83,13 +81,12 @@ export function AuthProvider({ children }) {
       business,
       loading,
       login,
-      register,
       logout,
       addBusiness,
       updateBusiness,
       switchBusiness,
     }),
-    [user, businesses, business, loading, login, register, logout, addBusiness, updateBusiness, switchBusiness],
+    [user, businesses, business, loading, login, logout, addBusiness, updateBusiness, switchBusiness],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

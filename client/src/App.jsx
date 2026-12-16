@@ -4,7 +4,6 @@ import CompanySwitcher from './components/CompanySwitcher.jsx';
 import { Navigate, NavLink, Outlet, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth.jsx';
 const Login = lazy(() => import('./pages/Login.jsx'));
-const Register = lazy(() => import('./pages/Register.jsx'));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 const NewReceipt = lazy(() => import('./pages/NewReceipt.jsx'));
 const ReceiptView = lazy(() => import('./pages/ReceiptView.jsx'));
@@ -109,7 +108,6 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Navigate to="/documents" replace />} />
       <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
-      <Route path="/register" element={<GuestOnly><Register /></GuestOnly>} />
       <Route path="/forgot-password" element={<GuestOnly><ForgotPassword /></GuestOnly>} />
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/sign/:token" element={<Sign />} />
