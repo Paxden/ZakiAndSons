@@ -131,7 +131,7 @@ a:hover {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .logo-ink {
   color: var(--navy);
@@ -141,13 +141,26 @@ a:hover {
   color: var(--cream);
   --logo-line: var(--navy);
 }
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
 .logo-word {
   font-family: var(--font-head);
   font-weight: 800;
   font-size: 1.35rem;
   letter-spacing: -0.02em;
 }
-
+.logo-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}
 /* ---------- app shell ---------- */
 .topbar {
   background: var(--navy);

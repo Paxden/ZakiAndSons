@@ -1,5 +1,3 @@
-// Receipt glyph (zigzag tear-off edge, two ink lines, one red line) + wordmark.
-// tone="ink" for cream backgrounds, tone="light" for the navy panel.
 export default function Logo({ size = 30, tone = 'ink', word = true }) {
   return (
     <span className={`logo logo-${tone}`}>
@@ -8,7 +6,12 @@ export default function Logo({ size = 30, tone = 'ink', word = true }) {
         <path d="M6 8H18M6 13H18" stroke="var(--logo-line)" strokeWidth="2" strokeLinecap="round" />
         <path d="M6 18H12" stroke="#f03a2a" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
-      {word && <span className="logo-word">Receiptly</span>}
+      {word && (
+        <span className="logo-text">
+          <span className="logo-word">ReceipTap</span>
+          <small className="logo-sub">Zaki and Sons</small>
+        </span>
+      )}
     </span>
   );
 }
